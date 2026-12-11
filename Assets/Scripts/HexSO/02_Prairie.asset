@@ -15,13 +15,8 @@ MonoBehaviour:
   hexName: Prairie
   type: 2
   terrainSprites:
-  - {fileID: 21300000, guid: ef2055d4696c0174a92142e90ead730a, type: 3}
-  - {fileID: 21300000, guid: 47230fa983a56c744aa58f1edeeb73e7, type: 3}
-  - {fileID: 21300000, guid: 2b1ff02df561b6b489cf1c3b3f0d81a1, type: 3}
+  - {fileID: 937173401379180139, guid: ed683128d160e9f488f8cfa2b6731b00, type: 3}
   forestSprites:
-  - {fileID: 21300000, guid: 0c149e2ac5c6f6242abf7bb5917c4deb, type: 3}
-  - {fileID: 21300000, guid: 831b8c20a400e3f40904e371dd7e1e12, type: 3}
-  - {fileID: 21300000, guid: cdc2078d4a7a5c54e9294ecc711d1b08, type: 3}
-  - {fileID: 21300000, guid: ab273059617fd4541817e437feb5fc97, type: 3}
+  - {fileID: 2123875291482793899, guid: 65a330b33f9cff84cadff0d7e8826f3d, type: 3}
   resourceYield: 0400000000000000000000000500000003000000040000000000000000000000
   moveCost: 1
