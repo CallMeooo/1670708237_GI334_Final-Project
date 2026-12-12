@@ -151,10 +151,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1716314638}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1620, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &32901908
 MonoBehaviour:
@@ -553,10 +553,10 @@ RectTransform:
   - {fileID: 1771633895}
   m_Father: {fileID: 1906666015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: -120, y: 90}
-  m_SizeDelta: {x: 160, y: 81.6886}
+  m_AnchorMin: {x: 0.5116, y: 0.0417}
+  m_AnchorMax: {x: 0.83, y: 0.1185}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &307046699
 MonoBehaviour:
@@ -1204,7 +1204,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -2908249642934109032, guid: e849be654df98a24bb6dac0bd034de6e, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -2332,12 +2332,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
-  m_MatchWidthOrHeight: 0
+  m_MatchWidthOrHeight: 1
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
@@ -2405,11 +2405,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectNation
   leaderSprites:
-  - {fileID: 21300000, guid: a2adac983c413c04c8ba7fd7695937d0, type: 3}
-  - {fileID: 21300000, guid: a1ed7f58420e6254b826cdb48e071d9d, type: 3}
-  - {fileID: 21300000, guid: 2efaad94bd78c38468348cbcbcb7cf9d, type: 3}
-  - {fileID: 21300000, guid: ee29f45d409f2394fb9eda32e422a660, type: 3}
-  - {fileID: 21300000, guid: e6c733fdf20692947a2f98ed0158ae4a, type: 3}
+  - {fileID: -2908249642934109032, guid: e849be654df98a24bb6dac0bd034de6e, type: 3}
+  - {fileID: 1309870300637688289, guid: 11646a2eff4d7754199c4ab9ca15970e, type: 3}
+  - {fileID: 9080941400556805306, guid: 0c9d32c38d5ee1b499ea26d56ae8aa41, type: 3}
+  - {fileID: 1828586326763270159, guid: ccbfa1572a0576d4091d1fbf88d5ddd8, type: 3}
+  - {fileID: -8011021320846968999, guid: 60043372c29dcd34bad9c918ab48a608, type: 3}
   leaderImage: {fileID: 593175736}
   nextScene: Map01
   index: 0
@@ -2450,10 +2450,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1906666015}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 1620, y: 1080}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &966982023
 MonoBehaviour:
@@ -2475,7 +2475,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 8c8f269b3c643164eb79e43313767fb2, type: 3}
+  m_Sprite: {fileID: -1470735873028806425, guid: 0cf1dbb40500df94985e2063c5b0db58, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1

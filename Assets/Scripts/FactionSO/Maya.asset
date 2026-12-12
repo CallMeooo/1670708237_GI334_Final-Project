@@ -17,6 +17,6 @@ MonoBehaviour:
   flagIcon: {fileID: 21300000, guid: 6a16987719636ea4e856b628f23152d4, type: 3}
   shieldIcon: {fileID: 21300000, guid: fc05381cf8481fa4faf8302023d327ef, type: 3}
   unitIcon: {fileID: 0}
-  townIcon: {fileID: 21300000, guid: abee968a8121ac844a9e7f3f00130d4d, type: 3}
+  townIcon: {fileID: 4029820099772489632, guid: 175e36ff0ecb9f0428c3030f6454f7a4, type: 3}
   isTropicalNatives: 1
-  leaderSprite: {fileID: 21300000, guid: 30325819f512a8748bb9fe3da83d2098, type: 3}
+  leaderSprite: {fileID: -2649830478034166712, guid: 4bce3bff1da61584f97727c8ed99daa7, type: 3}
