@@ -19,4 +19,4 @@ MonoBehaviour:
   unitIcon: {fileID: 21300000, guid: 89a8c49b92aa2414f9a8183fc7f40170, type: 3}
   townIcon: {fileID: 21300000, guid: 3aec28d904429dc489e7ebf8b4d64854, type: 3}
   isTropicalNatives: 0
-  leaderSprite: {fileID: 21300000, guid: ee29f45d409f2394fb9eda32e422a660, type: 3}
+  leaderSprite: {fileID: 1828586326763270159, guid: ccbfa1572a0576d4091d1fbf88d5ddd8, type: 3}
