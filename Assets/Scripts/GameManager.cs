@@ -741,9 +741,22 @@ public class GameManager : MonoBehaviour
 
         Debug.Log($"Position: {hex.Pos}");
 
+        ship.UnitStatus = UnitStatus.None;
         ship.SetupPosition(hex);
+        if (!hex.UnitsInHex.Contains(ship))
+            hex.UnitsInHex.Add(ship);
         ship.gameObject.SetActive(true);
         ship.gameObject.transform.position = ship.CurPos;
+
+        foreach (LandUnit passenger in ship.Passengers)
+        {
+            if (passenger.CurHex != null)
+                passenger.CurHex.UnitsInHex.Remove(passenger);
+            passenger.SetupPosition(hex);
+            passenger.transform.position = hex.Pos;
+            if (!hex.UnitsInHex.Contains(passenger))
+                hex.UnitsInHex.Add(passenger);
+        }
 
         ClearDarkFogAroundUnit(ship);
         SelectPlayerUnit(ship);

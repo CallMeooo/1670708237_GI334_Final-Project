@@ -24,10 +24,14 @@ public class ToNewWorldSlot : MonoBehaviour, IDropHandler
         if (shipDrag == null)
             return;
 
+        shipDrag.IsDropped = true;
+
         EUMgr.CheckIfPassengerInEuropeReadyToBoardShip(shipDrag.Ship);
         EUMgr.AllowToGoToNewWorld(shipDrag.Ship); //go to New World
 
         UIMgr.DestroyOldUnitDrag();
         UIMgr.SetupUnitDragInEuropePort();
+
+        Destroy(unitObj);
     }
 }

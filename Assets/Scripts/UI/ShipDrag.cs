@@ -16,6 +16,8 @@ public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     private Transform iconParent;
     public Transform IconParent { get { return iconParent; } set { iconParent = value; } }
 
+    public bool IsDropped { get; set; } = false;
+
     public void OnBeginDrag(PointerEventData eventData)
     {
         //Debug.Log("Begin Drag");
@@ -34,6 +36,12 @@ public class ShipDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     public void OnEndDrag(PointerEventData eventData)
     {
         //Debug.Log("End Drag");
+        if (IsDropped || iconParent == null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         transform.SetParent(iconParent);
         shipImage.raycastTarget = true;
         transform.position = iconParent.position;

@@ -60,26 +60,56 @@ public class CargoSlot : MonoBehaviour, IDropHandler
         GameObject obj = eventData.pointerDrag;
         StockDrag stockDrag = obj.GetComponent<StockDrag>();
 
-        if (stockDrag == null)
+        if (stockDrag == null || stockDrag.Cargo == null || stockDrag.Cargo.Quantity <= 0)
             return;
 
-        /*cargoDrag.IconParent = transform;
-        cargoObj.transform.position = transform.position;*/
-
-        int cargoLeft = ship.AddCargo(holdId, stockDrag.Cargo);
-        
+        int initialQty = stockDrag.Cargo.Quantity;
         if (uiMgr.InEurope)
         {
-            uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlotsEurope);
-            //Buy from market
-            gameMgr.PlayerFaction.Money -=
-                stockDrag.Cargo.Quantity * EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+            int askPrice = EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+            if (askPrice > 0 && gameMgr.PlayerFaction.Money < askPrice)
+                return;
 
-            uiMgr.UpdateMoneyEuropeText();
+            if (askPrice > 0 && gameMgr.PlayerFaction.Money < initialQty * askPrice)
+            {
+                int affordable = gameMgr.PlayerFaction.Money / askPrice;
+                if (affordable <= 0)
+                    return;
 
-            EUMgr.UpdateEuropePrice(stockDrag.Cargo.ProductID);
+                int unbought = initialQty - affordable;
+                stockDrag.Cargo.Quantity = affordable;
+                int left = ship.AddCargo(holdId, stockDrag.Cargo);
+                int bought = affordable - left;
+                if (bought > 0)
+                {
+                    uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlotsEurope);
+                    gameMgr.PlayerFaction.Money -= bought * askPrice;
+                    uiMgr.UpdateMoneyEuropeText();
+                    EUMgr.UpdateEuropePrice(stockDrag.Cargo.ProductID);
+                }
+                stockDrag.Cargo.Quantity = unbought + left;
+                return;
+            }
         }
-        else
+
+        int cargoLeft = ship.AddCargo(holdId, stockDrag.Cargo);
+        int addedQty = initialQty - cargoLeft;
+
+        if (uiMgr.InEurope)
+        {
+            if (addedQty > 0)
+            {
+                uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlotsEurope);
+                //Buy from market
+                gameMgr.PlayerFaction.Money -=
+                    addedQty * EUMgr.EuropeStocks[stockDrag.Cargo.ProductID].AskPrice;
+
+                uiMgr.UpdateMoneyEuropeText();
+
+                EUMgr.UpdateEuropePrice(stockDrag.Cargo.ProductID);
+            }
+        }
+        else if (addedQty > 0)
             uiMgr.UpdateCargoSlots(ship, uiMgr.CargoSlots);
 
         stockDrag.Cargo.Quantity = cargoLeft;

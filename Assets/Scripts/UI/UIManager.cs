@@ -530,6 +530,11 @@ public class UIManager : MonoBehaviour
         {
             slot.ToggleRayCastStockDrag(flag);
         }
+
+        foreach (StockSlot slot in stockSlotsEurope)
+        {
+            slot.ToggleRayCastStockDrag(flag);
+        }
     }
 
     private void DeleteAllCargoDragsInSlots(CargoSlot[] cargoSlots)
@@ -568,15 +573,36 @@ public class UIManager : MonoBehaviour
         if (flag == false)
         {
             DestroyAllShipsEuropeIcons();
+            DeleteAllCargoDragsInSlots(cargoSlotsEurope);
             DisableAllCargoSlots(cargoSlotsEurope);
+            DestroyOldUnitDrag();
+            if (purchaseShipPanel != null)
+                purchaseShipPanel.SetActive(false);
+            if (trainUnitPanel != null)
+                trainUnitPanel.SetActive(false);
+            if (orderPanel != null)
+                orderPanel.SetActive(false);
             europePanel.SetActive(false);
             inEurope = false;
         }
         else
         {
-            townPanel.SetActive(false);
+            if (townPanel.activeInHierarchy)
+                ToggleTownPanel(false);
+
             europePanel.SetActive(true);
             inEurope = true;
+
+            if (purchaseShipPanel != null)
+                purchaseShipPanel.SetActive(false);
+            if (trainUnitPanel != null)
+                trainUnitPanel.SetActive(false);
+            if (orderPanel != null)
+                orderPanel.SetActive(false);
+
+            DestroyAllShipsEuropeIcons();
+            DeleteAllCargoDragsInSlots(cargoSlotsEurope);
+            DisableAllCargoSlots(cargoSlotsEurope);
 
             SetupShipsToEurope(EuropeManager.instance.ShipsToEurope);
             SetupShipsFromEurope(EuropeManager.instance.ShipsFromEurope);

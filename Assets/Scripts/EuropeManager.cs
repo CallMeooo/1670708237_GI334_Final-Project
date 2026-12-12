@@ -26,7 +26,7 @@ public class EuropeManager : MonoBehaviour
     public NavalUnit CurShip { get { return curShip; } set { curShip = value; } }
 
     [SerializeField]
-    private List<LandUnit> landUnitsInEurope; //people waiting at the port
+    private List<LandUnit> landUnitsInEurope = new List<LandUnit>(); //people waiting at the port
     public List<LandUnit> LandUnitsInEurope { get { return landUnitsInEurope; } set { landUnitsInEurope = value; } }
 
     private int normalStock = 500;
@@ -143,7 +143,7 @@ public class EuropeManager : MonoBehaviour
             if (shipsFromEurope.Contains(shipReachNW))
                 shipsFromEurope.Remove(shipReachNW);
         }
-        shipsReachEurope.Clear();
+        shipsReachNewWorld.Clear();
     }
 
     public void UpdateEuropePrice(int i)
